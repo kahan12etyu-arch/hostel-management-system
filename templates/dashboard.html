@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+<h1 class="mb-1">Dashboard</h1><p class="text-muted">Hostel overview and management shortcuts.</p>
+<div class="row g-3 mt-2">
+{% for label,value in [('Students',stats.students),('Rooms',stats.rooms),('Unpaid fee records',stats.fees),('Pending complaints',stats.complaints)] %}
+<div class="col-md-3"><div class="card stat-card p-3"><div class="text-muted">{{ label }}</div><div class="display-6 fw-bold">{{ value }}</div></div></div>{% endfor %}
+</div><div class="row g-3 mt-3">{% for endpoint,label in [('students','Manage Students'),('rooms','Manage Rooms'),('fees','Manage Fees'),('complaints','View Complaints'),('attendance','Mark Attendance')] %}
+<div class="col-md-4"><a class="btn btn-outline-primary w-100 py-3" href="{{ url_for(endpoint) }}">{{ label }}</a></div>{% endfor %}</div>
+{% endblock %}
